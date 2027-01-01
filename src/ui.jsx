@@ -30,7 +30,7 @@ export const Screen = ({ title, meta, headline, text, actions, side, figures, ch
     <section className="wrap" aria-label="Key figures">
       <div className="figures">
         {figures.map(([label, value, note, href]) => (
-          <a key={label} href={href}><span>{label}</span><b className="mono">{value}</b><small>{note}</small></a>
+          <a key={label} href={href}><span>{label}</span><b key={value} className="mono">{value}</b><small>{note}</small></a>
         ))}
       </div>
     </section>
@@ -43,7 +43,7 @@ export function Gauge({ share, mark, soft, label }) {
   const filled = share > 0 ? Math.min(20, Math.max(1, Math.round(share * 20))) : 0
   return (
     <div className={`gauge${soft ? ' soft' : ''}`} role="img" aria-label={label}>
-      {Array.from({ length: 20 }, (_, i) => <i key={i} className={i < filled ? 'on' : undefined} />)}
+      {Array.from({ length: 20 }, (_, i) => <i key={i} className={i < filled ? 'on' : undefined} style={{ '--i': i }} />)}
       {mark !== undefined && <em style={{ left: percent(mark) }} />}
     </div>
   )
@@ -58,7 +58,7 @@ export function Strip({ data: { days, limit, riseFrom }, max, name, marks }) {
     <div className={`strip${marks ? ' marked' : ''}`} role="img"
       aria-label={`${name}, per day. ${limit} or fewer is normal. Last seven full days: ${week.join(', ')}. Today so far: ${days[29].count}.`}>
       {days.map((d, i) => (
-        <i key={d.date} title={`${day(d.date)}: ${d.count} cases`} className={i === 29 ? 'today' : d.count > limit ? 'high' : undefined} style={{ height: `${(d.count / top) * 100}%` }} />
+        <i key={d.date} title={`${day(d.date)}: ${d.count} cases`} className={i === 29 ? 'today' : d.count > limit ? 'high' : undefined} style={{ height: `${(d.count / top) * 100}%`, '--i': i }} />
       ))}
       {marks && <span className="limit mono" style={{ bottom: `${(limit / top) * 100}%` }}>normal ≤ {limit}</span>}
       {marks && riseFrom && <span className="rise mono" style={{ right: `${((30 - risen) / 30) * 100}%` }}>rise starts {day(riseFrom)}</span>}
@@ -67,6 +67,16 @@ export function Strip({ data: { days, limit, riseFrom }, max, name, marks }) {
 }
 export const Axis = ({ days }) => <div className="axis mono" aria-hidden="true">{[0, 10, 20].map((i) => <span key={i}>{day(days[i].date)}</span>)}<span>Today</span></div>
 export const weekLine = (days) => days.slice(22, 29).map((d) => d.count).join(' ')
+
+/** The same numbers as the bars, for touch, keyboard and screen readers. */
+export const DayTable = ({ charts }) => (
+  <details>
+    <summary>Show daily numbers</summary>
+    <Table label="Cases per day" heads={[['Date'], ...charts.map((c) => [c.name, true])]}>
+      {charts[0].days.map((d, i) => <tr key={d.date}><th scope="row" className="mono">{i === 29 ? 'Today so far' : day(d.date)}</th>{charts.map((c) => <td key={c.name} className="num mono">{c.days[i].count}{i < 29 && c.days[i].count > c.limit && ' (above normal)'}</td>)}</tr>)}
+    </Table>
+  </details>
+)
 
 /** A status is always a word. The square only repeats it. */
 export const Status = ({ level, children }) => <span className={`state ${level}`}>{children}</span>

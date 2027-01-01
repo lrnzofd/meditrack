@@ -1,5 +1,5 @@
 import { analyse, daily, growth, TODAY } from './store.js'
-import { Axis, day, Gauge, listed, percent, Screen, signed, Strip, weekLine, word } from './ui.jsx'
+import { Axis, day, DayTable, Gauge, listed, percent, Screen, signed, Strip, weekLine, word } from './ui.jsx'
 import { StockTable } from './Inventory.jsx'
 import { noticeText } from './Illness.jsx'
 
@@ -56,6 +56,7 @@ export function Overview({ state, act, open }) {
         <Strip data={chart} name="All cases" marks />
         <Axis days={chart.days} />
         <p className="mono">Mon–Sun <b>{weekLine(chart.days)}</b> · today so far {chart.days[29].count}</p>
+        <DayTable charts={[{ name: 'All cases', ...chart }]} />
       </section>
       <div className="split">
         <section>

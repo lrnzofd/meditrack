@@ -63,11 +63,12 @@ export default function App() {
     document.title = `${PAGES[page][0]} · Meditrack demo`
     // A link such as #inventory/action points at the page's table.
     if (arg) document.getElementById('list')?.scrollIntoView()
-    else window.scrollTo(0, 0)
+    else window.scrollTo({ top: 0, behavior: 'instant' })
     if (location.hash) focusMain()
   }, [page, arg])
   useEffect(() => {
-    if (!notice) return
+    // Errors stay until dismissed, so nobody misses one.
+    if (!notice || notice.error) return
     const timer = setTimeout(() => setNotice(null), 6000)
     return () => clearTimeout(timer)
   }, [notice])
@@ -104,7 +105,7 @@ export default function App() {
       <main id="main" tabIndex="-1"><Page key={page} state={state} act={act} open={open} arg={arg} /></main>
       <footer><div className="wrap"><p><b>Meditrack</b> · Front-end demo only. Changes stay in this browser.</p><p className="mono">All figures are sample data</p><button onClick={reset}>Reset demo</button></div></footer>
       {Open && <Open state={state} act={act} notify={notify} onClose={() => setDialog(null)} {...dialog.props} />}
-      <div className="notices" aria-live="polite">{notice && <p className={notice.error ? 'bad' : undefined}>{notice.text}</p>}</div>
+      <div className="notices" aria-live="polite">{notice && <p key={notice.text} className={notice.error ? 'bad' : undefined}>{notice.text}{notice.error && <button onClick={() => setNotice(null)}>Dismiss</button>}</p>}</div>
     </>
   )
 }

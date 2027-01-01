@@ -19,7 +19,7 @@ function Entry({ title, button, type, extra, message, act, onClose, children }) 
   }
   return (
     <Dialog title={title} onClose={onClose}>
-      <form onSubmit={submit}>
+      <form onSubmit={submit} onInput={() => setError('')}>
         {children}
         <p className="error" role="alert">{error}</p>
         <button className="solid">{button}</button>
@@ -81,19 +81,21 @@ function LogService({ state, session, plan, ...props }) {
 /** A message the health worker can edit and copy. The demo never sends anything. */
 function Message({ title, text, notify, onClose }) {
   const [value, setValue] = useState(text)
+  const [error, setError] = useState('')
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value)
       notify('Copied. Paste it into your email or chat.')
       onClose()
     } catch {
-      notify('Copying was blocked. Select the text and copy it yourself.', true)
+      setError('Copying was blocked. Select the text and copy it yourself.')
     }
   }
   return (
     <Dialog title={title} onClose={onClose}>
       <p>Nothing is sent from this demo. Check the text, then copy it.</p>
       <label>Message<textarea rows="11" value={value} onChange={(e) => setValue(e.target.value)} /></label>
+      <p className="error" role="alert">{error}</p>
       <button className="solid" onClick={copy}>Copy message</button>
     </Dialog>
   )

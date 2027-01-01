@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { analyse, CASE_STATUSES, caseText, csv, daily, growth, ILLNESSES, matches, reportNo, TODAY } from './store.js'
-import { Axis, day, download, Filters, Gauge, listed, Screen, signed, Strip, Table, weekLine, word } from './ui.jsx'
+import { Axis, day, DayTable, download, Filters, Gauge, listed, Screen, signed, Strip, Table, weekLine, word } from './ui.jsx'
 
 export const noticeText = (x) => `ILLNESS NOTICE (SAMPLE)
 Date: ${day(TODAY)} 2026
@@ -54,6 +54,7 @@ export function Illness({ state, act, open, arg }) {
           </div>
         ))}
         <Axis days={charts[0].days} />
+        <DayTable charts={charts} />
       </section>
       <section id="list">
         <div className="head"><h2>{filter === 'search' ? `Reports matching "${arg}"` : 'Case reports'}</h2><Filters page="illness" active={filter} items={[['recent', 'Recent'], ['review', 'Awaiting review'], ['all', 'All reports']]} /></div>

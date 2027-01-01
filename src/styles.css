@@ -79,7 +79,7 @@ header { background: var(--violet-900); color: #fff; }
 .tasks label:has(:checked) b { text-decoration: line-through; }
 .tasks a { padding: 10px 0; }
 .insights li { display: block; }
-.insights a { display: inline-block; padding: 8px 0 2px; }
+.insights a { display: inline-block; padding: 11px 0; margin-bottom: -11px; }
 .side .agenda b.mono { margin: 0; width: 40px; font-size: 14px; }
 .agenda span { margin-left: auto; }
 .side .puroks li { border: 0; padding: 9px 0; display: grid; grid-template-columns: 68px 1fr 32px; }
@@ -102,12 +102,15 @@ header { background: var(--violet-900); color: #fff; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 12px; }
 .head p { color: var(--muted); font-size: 14px; }
 .head.ruled { border-bottom: 2px solid var(--violet-900); padding-bottom: 8px; margin: 0; }
+details { margin-top: 12px; }
+summary { display: inline-block; padding: 11px 0; color: var(--violet-700); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+details .scroll { max-height: 320px; max-width: 640px; }
 .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
 .empty { padding: 24px 0; border-block: 1px solid var(--violet-100); }
 .rules { max-width: 75ch; }
 #list { scroll-margin-top: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.filters a { padding: 8px 0; font-weight: 600; text-decoration: none; }
+.filters a { padding: 11px 0; font-weight: 600; text-decoration: none; }
 .filters a:hover { text-decoration: underline; }
 .filters a[aria-current] { font-weight: 800; color: var(--violet-900); text-decoration: underline; text-decoration-thickness: 2px; }
 
@@ -156,6 +159,7 @@ td.mono { white-space: nowrap; }
 .num { text-align: right; }
 td small { display: block; }
 td .plain { min-height: 24px; padding: 0; }
+tbody tr:hover { background: var(--violet-50); }
 .state { white-space: nowrap; }
 .state::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 1.5px solid var(--violet-400); }
 .full, .half { color: var(--violet-700); font-weight: 700; }
@@ -186,6 +190,8 @@ footer .mono { margin-left: auto; }
 .notices { position: fixed; z-index: 2; inset: auto 16px 16px; display: grid; justify-items: center; pointer-events: none; }
 .notices p { background: var(--ink); color: #fff; padding: 14px 20px; border-radius: 4px; font-weight: 600; box-shadow: 0 8px 32px rgb(31 15 69 / .35); }
 .notices .bad { background: #b3123f; }
+.notices button { margin-left: 16px; border-color: #fff; pointer-events: auto; }
+.notices button:hover { background: #8f0e32; }
 
 @media (max-width: 1180px) {
   :root { --side: 32px; }
@@ -216,12 +222,36 @@ footer .mono { margin-left: auto; }
   .progress li { grid-template-columns: 1fr auto; gap: 8px 16px; }
   .progress .gauge { grid-column: 1 / -1; grid-row: 2; }
   .progress small { grid-column: 1 / -1; }
+  .status, td .plain { min-height: 44px; }
   .months .mono { font-size: 11px; }
   footer .mono { margin-left: 0; }
 }
-@media (prefers-reduced-motion: no-preference) { button, a { transition: background .15s, color .15s; } }
+/* Motion. Each movement shows something arriving or changing, and none of it runs when the visitor has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --quick: .16s; --calm: .42s; --arrive: cubic-bezier(.2, .8, .2, 1); scroll-behavior: smooth; }
+  button, .button, a, tr, select, .strip i { transition: background var(--quick), color var(--quick), opacity var(--quick), transform var(--quick); }
+  button:active, .button:active { transform: scale(.97); }
+  .band .wrap, .figures b { animation: rise var(--calm) var(--arrive) backwards; }
+  /* Bars grow in date order, so the eye ends on the latest days. */
+  .strip i, .months i { transform-origin: bottom; animation: grow var(--calm) var(--arrive) calc(var(--i, 0) * 12ms) backwards; }
+  /* Gauges fill from the left, and again when a stock or service change adds bars. */
+  .gauge i.on { animation: fill var(--quick) ease-out calc(var(--i) * 16ms) backwards; }
+  .tasks b { text-decoration: line-through transparent; transition: text-decoration-color var(--quick), opacity var(--quick); }
+  .tasks label:has(:checked) b { text-decoration-color: currentColor; }
+  .tasks label:has(:checked) { opacity: .75; }
+  .results, details[open] .scroll { animation: rise var(--quick) ease-out; }
+  dialog[open] { animation: pop .22s var(--arrive); }
+  dialog[open]::backdrop { animation: fade .22s ease-out; }
+  .notices p { animation: rise .26s var(--arrive); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes fill { from { opacity: .2; } }
+@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes fade { from { opacity: 0; } }
 @media print {
   .search, .actions, .tabs, .filters, footer button, .notices { display: none !important; }
+  *, ::backdrop { animation: none !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   section, li, tr { break-inside: avoid; }
 }

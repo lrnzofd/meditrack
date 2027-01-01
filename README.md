@@ -29,6 +29,7 @@ It recreates the Meditrack Figma draft as a clickable site, built with React and
 - **Expiry warnings.** Stock that will expire before it can be used is marked "Use first".
 - **Ready-to-copy messages.** The municipal notice and medicine order are written for you. Nothing is sent.
 - **Files to keep.** Download this week's cases or the reorder list as CSV, or print Analytics as a PDF.
+- **Subtle motion.** Bars grow in date order, gauges fill, and forms and messages ease in. It all switches off for anyone who has asked their device for less motion.
 - **Phones and keyboards.** Every screen fits a phone and can be used without a mouse.
 
 ## Run it
