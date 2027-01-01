@@ -3,6 +3,8 @@
 > **Demo only. This is a front-end design sample, not a working health system.**
 > There is no server, database or login. Every patient, medicine and figure is made up, and anything you change is stored only in your own browser. Don't enter real health data.
 
+**Try it live:** https://lrnzofd.github.io/meditrack/
+
 ![The Overview screen, with a dengue alert, a to-do list and daily cases](docs/overview.jpg)
 
 ## About
@@ -59,6 +61,10 @@ Other commands: `npm test` checks the rules, and `npm run build` makes a static 
 - Follow-up visits and the May to September totals are fixed sample numbers.
 - Each medicine has one expiry date. Separate batches are not tracked.
 - Data does not sync between devices. Real use would need a server, accounts and privacy safeguards.
+
+## Update the live site
+
+Pushing to `main` does not change the live site. After pushing, run `npm run deploy` (on Mac or Linux, or in Git Bash on Windows).
 
 ## Where things are
 
